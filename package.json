@@ -1,0 +1,20 @@
+{
+  "name": "clinic-wait-times",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Clinic wait-time page (static) plus a 5-minute job that publishes one aggregate file. Placeholder data only.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\"",
+    "test:unit": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "node --test \"tests/e2e/*.test.js\"",
+    "job": "node job/run.js",
+    "serve": "node scripts/serve.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

@@ -1,0 +1,557 @@
+[
+ {
+  "id": "CLINIC_01",
+  "name": "CLINIC_01",
+  "address": "PLACEHOLDER_ADDRESS_01",
+  "phone": "(617) 555-0101",
+  "lat": 42.3601,
+  "lon": -71.0589,
+  "timezone": "America/New_York",
+  "hours": {
+   "mon": [
+    "08:00",
+    "20:00"
+   ],
+   "tue": [
+    "08:00",
+    "20:00"
+   ],
+   "wed": [
+    "08:00",
+    "20:00"
+   ],
+   "thu": [
+    "08:00",
+    "20:00"
+   ],
+   "fri": [
+    "08:00",
+    "18:00"
+   ],
+   "sat": [
+    "09:00",
+    "13:00"
+   ],
+   "sun": null
+  },
+  "note": "Placeholder. Coordinates are an approximate Boston town centre, not a real clinic."
+ },
+ {
+  "id": "CLINIC_02",
+  "name": "CLINIC_02",
+  "address": "PLACEHOLDER_ADDRESS_02",
+  "phone": "(617) 555-0102",
+  "lat": 42.3736,
+  "lon": -71.1097,
+  "timezone": "America/New_York",
+  "hours": {
+   "mon": [
+    "08:00",
+    "18:00"
+   ],
+   "tue": [
+    "08:00",
+    "18:00"
+   ],
+   "wed": [
+    "08:00",
+    "18:00"
+   ],
+   "thu": [
+    "08:00",
+    "18:00"
+   ],
+   "fri": [
+    "08:00",
+    "18:00"
+   ],
+   "sat": [
+    "09:00",
+    "13:00"
+   ],
+   "sun": null
+  },
+  "note": "Placeholder. Coordinates are an approximate Cambridge town centre, not a real clinic."
+ },
+ {
+  "id": "CLINIC_03",
+  "name": "CLINIC_03",
+  "address": "PLACEHOLDER_ADDRESS_03",
+  "phone": "(617) 555-0103",
+  "lat": 42.2529,
+  "lon": -71.0023,
+  "timezone": "America/New_York",
+  "hours": {
+   "mon": [
+    "08:00",
+    "18:00"
+   ],
+   "tue": [
+    "08:00",
+    "18:00"
+   ],
+   "wed": [
+    "08:00",
+    "18:00"
+   ],
+   "thu": [
+    "08:00",
+    "18:00"
+   ],
+   "fri": [
+    "08:00",
+    "18:00"
+   ],
+   "sat": [
+    "09:00",
+    "13:00"
+   ],
+   "sun": null
+  },
+  "note": "Placeholder. Coordinates are an approximate Quincy town centre, not a real clinic."
+ },
+ {
+  "id": "CLINIC_04",
+  "name": "CLINIC_04",
+  "address": "PLACEHOLDER_ADDRESS_04",
+  "phone": "(508) 555-0104",
+  "lat": 42.2626,
+  "lon": -71.8023,
+  "timezone": "America/New_York",
+  "hours": {
+   "mon": [
+    "08:00",
+    "20:00"
+   ],
+   "tue": [
+    "08:00",
+    "20:00"
+   ],
+   "wed": [
+    "08:00",
+    "20:00"
+   ],
+   "thu": [
+    "08:00",
+    "20:00"
+   ],
+   "fri": [
+    "08:00",
+    "18:00"
+   ],
+   "sat": [
+    "09:00",
+    "13:00"
+   ],
+   "sun": null
+  },
+  "note": "Placeholder. Coordinates are an approximate Worcester town centre, not a real clinic."
+ },
+ {
+  "id": "CLINIC_05",
+  "name": "CLINIC_05",
+  "address": "PLACEHOLDER_ADDRESS_05",
+  "phone": "(978) 555-0105",
+  "lat": 42.6334,
+  "lon": -71.3162,
+  "timezone": "America/New_York",
+  "hours": {
+   "mon": [
+    "08:00",
+    "18:00"
+   ],
+   "tue": [
+    "08:00",
+    "18:00"
+   ],
+   "wed": [
+    "08:00",
+    "18:00"
+   ],
+   "thu": [
+    "08:00",
+    "18:00"
+   ],
+   "fri": [
+    "08:00",
+    "18:00"
+   ],
+   "sat": [
+    "09:00",
+    "13:00"
+   ],
+   "sun": null
+  },
+  "note": "Placeholder. Coordinates are an approximate Lowell town centre, not a real clinic."
+ },
+ {
+  "id": "CLINIC_06",
+  "name": "CLINIC_06",
+  "address": "PLACEHOLDER_ADDRESS_06",
+  "phone": "(978) 555-0106",
+  "lat": 42.707,
+  "lon": -71.1631,
+  "timezone": "America/New_York",
+  "hours": {
+   "mon": [
+    "08:00",
+    "18:00"
+   ],
+   "tue": [
+    "08:00",
+    "18:00"
+   ],
+   "wed": [
+    "08:00",
+    "18:00"
+   ],
+   "thu": [
+    "08:00",
+    "18:00"
+   ],
+   "fri": [
+    "08:00",
+    "18:00"
+   ],
+   "sat": [
+    "09:00",
+    "13:00"
+   ],
+   "sun": null
+  },
+  "note": "Placeholder. Coordinates are an approximate Lawrence town centre, not a real clinic."
+ },
+ {
+  "id": "CLINIC_07",
+  "name": "CLINIC_07",
+  "address": "PLACEHOLDER_ADDRESS_07",
+  "phone": "(508) 555-0107",
+  "lat": 42.0834,
+  "lon": -71.0184,
+  "timezone": "America/New_York",
+  "hours": {
+   "mon": [
+    "08:00",
+    "20:00"
+   ],
+   "tue": [
+    "08:00",
+    "20:00"
+   ],
+   "wed": [
+    "08:00",
+    "20:00"
+   ],
+   "thu": [
+    "08:00",
+    "20:00"
+   ],
+   "fri": [
+    "08:00",
+    "18:00"
+   ],
+   "sat": [
+    "09:00",
+    "13:00"
+   ],
+   "sun": null
+  },
+  "note": "Placeholder. Coordinates are an approximate Brockton town centre, not a real clinic."
+ },
+ {
+  "id": "CLINIC_08",
+  "name": "CLINIC_08",
+  "address": "PLACEHOLDER_ADDRESS_08",
+  "phone": "(508) 555-0108",
+  "lat": 41.9584,
+  "lon": -70.6673,
+  "timezone": "America/New_York",
+  "hours": {
+   "mon": [
+    "08:00",
+    "18:00"
+   ],
+   "tue": [
+    "08:00",
+    "18:00"
+   ],
+   "wed": [
+    "08:00",
+    "18:00"
+   ],
+   "thu": [
+    "08:00",
+    "18:00"
+   ],
+   "fri": [
+    "08:00",
+    "18:00"
+   ],
+   "sat": [
+    "09:00",
+    "13:00"
+   ],
+   "sun": null
+  },
+  "note": "Placeholder. Coordinates are an approximate Plymouth town centre, not a real clinic."
+ },
+ {
+  "id": "CLINIC_09",
+  "name": "CLINIC_09",
+  "address": "PLACEHOLDER_ADDRESS_09",
+  "phone": "(978) 555-0109",
+  "lat": 42.5195,
+  "lon": -70.8967,
+  "timezone": "America/New_York",
+  "hours": {
+   "mon": [
+    "08:00",
+    "18:00"
+   ],
+   "tue": [
+    "08:00",
+    "18:00"
+   ],
+   "wed": [
+    "08:00",
+    "18:00"
+   ],
+   "thu": [
+    "08:00",
+    "18:00"
+   ],
+   "fri": [
+    "08:00",
+    "18:00"
+   ],
+   "sat": [
+    "09:00",
+    "13:00"
+   ],
+   "sun": null
+  },
+  "note": "Placeholder. Coordinates are an approximate Salem MA town centre, not a real clinic."
+ },
+ {
+  "id": "CLINIC_10",
+  "name": "CLINIC_10",
+  "address": "PLACEHOLDER_ADDRESS_10",
+  "phone": "(508) 555-0110",
+  "lat": 42.2793,
+  "lon": -71.4162,
+  "timezone": "America/New_York",
+  "hours": {
+   "mon": [
+    "08:00",
+    "20:00"
+   ],
+   "tue": [
+    "08:00",
+    "20:00"
+   ],
+   "wed": [
+    "08:00",
+    "20:00"
+   ],
+   "thu": [
+    "08:00",
+    "20:00"
+   ],
+   "fri": [
+    "08:00",
+    "18:00"
+   ],
+   "sat": [
+    "09:00",
+    "13:00"
+   ],
+   "sun": null
+  },
+  "note": "Placeholder. Coordinates are an approximate Framingham town centre, not a real clinic."
+ },
+ {
+  "id": "CLINIC_11",
+  "name": "CLINIC_11",
+  "address": "PLACEHOLDER_ADDRESS_11",
+  "phone": "(603) 555-0111",
+  "lat": 42.7654,
+  "lon": -71.4676,
+  "timezone": "America/New_York",
+  "hours": {
+   "mon": [
+    "08:00",
+    "18:00"
+   ],
+   "tue": [
+    "08:00",
+    "18:00"
+   ],
+   "wed": [
+    "08:00",
+    "18:00"
+   ],
+   "thu": [
+    "08:00",
+    "18:00"
+   ],
+   "fri": [
+    "08:00",
+    "18:00"
+   ],
+   "sat": [
+    "09:00",
+    "13:00"
+   ],
+   "sun": null
+  },
+  "note": "Placeholder. Coordinates are an approximate Nashua NH town centre, not a real clinic."
+ },
+ {
+  "id": "CLINIC_12",
+  "name": "CLINIC_12",
+  "address": "PLACEHOLDER_ADDRESS_12",
+  "phone": "(603) 555-0112",
+  "lat": 42.9956,
+  "lon": -71.4548,
+  "timezone": "America/New_York",
+  "hours": {
+   "mon": [
+    "08:00",
+    "18:00"
+   ],
+   "tue": [
+    "08:00",
+    "18:00"
+   ],
+   "wed": [
+    "08:00",
+    "18:00"
+   ],
+   "thu": [
+    "08:00",
+    "18:00"
+   ],
+   "fri": [
+    "08:00",
+    "18:00"
+   ],
+   "sat": [
+    "09:00",
+    "13:00"
+   ],
+   "sun": null
+  },
+  "note": "Placeholder. Coordinates are an approximate Manchester NH town centre, not a real clinic."
+ },
+ {
+  "id": "CLINIC_13",
+  "name": "CLINIC_13",
+  "address": "PLACEHOLDER_ADDRESS_13",
+  "phone": "(603) 555-0113",
+  "lat": 42.7885,
+  "lon": -71.2009,
+  "timezone": "America/New_York",
+  "hours": {
+   "mon": [
+    "08:00",
+    "20:00"
+   ],
+   "tue": [
+    "08:00",
+    "20:00"
+   ],
+   "wed": [
+    "08:00",
+    "20:00"
+   ],
+   "thu": [
+    "08:00",
+    "20:00"
+   ],
+   "fri": [
+    "08:00",
+    "18:00"
+   ],
+   "sat": [
+    "09:00",
+    "13:00"
+   ],
+   "sun": null
+  },
+  "note": "Placeholder. Coordinates are an approximate Salem NH town centre, not a real clinic."
+ },
+ {
+  "id": "CLINIC_14",
+  "name": "CLINIC_14",
+  "address": "PLACEHOLDER_ADDRESS_14",
+  "phone": "(603) 555-0114",
+  "lat": 42.8806,
+  "lon": -71.3273,
+  "timezone": "America/New_York",
+  "hours": {
+   "mon": [
+    "08:00",
+    "18:00"
+   ],
+   "tue": [
+    "08:00",
+    "18:00"
+   ],
+   "wed": [
+    "08:00",
+    "18:00"
+   ],
+   "thu": [
+    "08:00",
+    "18:00"
+   ],
+   "fri": [
+    "08:00",
+    "18:00"
+   ],
+   "sat": [
+    "09:00",
+    "13:00"
+   ],
+   "sun": null
+  },
+  "note": "Placeholder. Coordinates are an approximate Derry NH town centre, not a real clinic."
+ },
+ {
+  "id": "CLINIC_15",
+  "name": "CLINIC_15",
+  "address": "PLACEHOLDER_ADDRESS_15",
+  "phone": "(603) 555-0115",
+  "lat": 43.0718,
+  "lon": -70.7626,
+  "timezone": "America/New_York",
+  "hours": {
+   "mon": [
+    "08:00",
+    "18:00"
+   ],
+   "tue": [
+    "08:00",
+    "18:00"
+   ],
+   "wed": [
+    "08:00",
+    "18:00"
+   ],
+   "thu": [
+    "08:00",
+    "18:00"
+   ],
+   "fri": [
+    "08:00",
+    "18:00"
+   ],
+   "sat": [
+    "09:00",
+    "13:00"
+   ],
+   "sun": null
+  },
+  "note": "Placeholder. Coordinates are an approximate Portsmouth NH town centre, not a real clinic."
+ }
+]

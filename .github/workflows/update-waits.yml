@@ -1,0 +1,84 @@
+# Learning exercise: the schedule only does real work for a limited time after you start it.
+#
+# Start:  Actions > "Update wait times" > Run workflow (input "days", default 2).
+#         That run writes an expiry time to web/data/run-until.txt and publishes it with the site.
+# After:  scheduled runs (every 5 minutes) read the expiry from the live site. Once it has passed
+#         they exit in a few seconds without running the job or deploying, so the data just goes stale.
+# Restart: run it manually again.
+# Nothing runs until the repo is pushed and Pages is set to "GitHub Actions".
+name: Update wait times
+
+on:
+  schedule:
+    - cron: '*/5 * * * *' # best effort; GitHub can start runs late
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Keep the 5-minute schedule active for this many days'
+        default: '2'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Pull the files that are live now: last good waits.json and the expiry time.
+      - name: Fetch live state
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          curl -fsS "${SITE_URL%/}/data/waits.json"   -o web/data/waits.json   || { rm -f web/data/waits.json; echo "No previous waits.json"; }
+          curl -fsS "${SITE_URL%/}/data/run-until.txt" -o web/data/run-until.txt || { rm -f web/data/run-until.txt; echo "No run-until.txt"; }
+
+      - name: Decide whether to run
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          DAYS: ${{ inputs.days }}
+        run: |
+          now=$(date +%s)
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            days=${DAYS:-2}
+            case "$days" in ''|*[!0-9]*) days=2;; esac
+            echo $(( now + days * 86400 )) > web/data/run-until.txt
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          elif [ -f web/data/run-until.txt ] && [ "$now" -lt "$(cat web/data/run-until.txt)" ]; then
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Schedule expired or never started. Run the workflow manually to restart."
+            echo "active=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Exits non-zero (leaving the file alone) if the source is down for every clinic;
+      # that stops the workflow before deploy so the last good data stays live.
+      - name: Compute waits
+        if: steps.gate.outputs.active == 'true'
+        env:
+          ADAPTER: mock
+        run: node job/run.js
+
+      - if: steps.gate.outputs.active == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.gate.outputs.active == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deploy
+        if: steps.gate.outputs.active == 'true'
+        uses: actions/deploy-pages@v4

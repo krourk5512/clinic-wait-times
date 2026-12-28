@@ -1,0 +1,22 @@
+/* THEME: every colour and font for the page lives here. Swap these values to match the clinic website.
+   Keep text/background pairs at WCAG AA (4.5:1 for normal text). The tests check this. */
+:root {
+  /* Colours */
+  --color-bg: #ffffff;
+  --color-surface: #f2f6fa;
+  --color-text: #17232e;
+  --color-text-muted: #44535f;
+  --color-primary: #0b5cab;
+  --color-on-primary: #ffffff;
+  --color-border: #b9c6d2;
+  --color-focus: #8a3b00;
+  --color-notice-bg: #fff4d6;
+  --color-notice-text: #5c3a00;
+  --color-flag-bg: #ffe3e0;
+  --color-flag-text: #7a1a12;
+  --color-error: #a11a0f;
+
+  /* Fonts: system fonts only (no downloads, so the page stays small and nothing third-party loads) */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}

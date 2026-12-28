@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Clinic wait times</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Clinic wait times</h1>
+    <p id="notice" class="notice" hidden></p>
+  </header>
+
+  <main>
+    <p id="status" class="status" role="status" aria-live="polite">Finding clinics near you…</p>
+    <button type="button" id="use-zip" class="link-button" hidden>Use a zip code instead</button>
+
+    <form id="zip-form" class="zip-form" hidden novalidate>
+      <label for="zip">Zip code</label>
+      <div class="zip-form__row">
+        <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" aria-describedby="zip-error">
+        <button type="submit" class="button">Show clinics</button>
+      </div>
+      <p id="zip-error" class="error" role="alert"></p>
+    </form>
+
+    <fieldset id="sort" class="sort" hidden>
+      <legend class="visually-hidden">Sort clinics by</legend>
+      <label class="segment"><input class="visually-hidden" type="radio" name="sort" value="distance" checked><span>Distance</span></label>
+      <label class="segment"><input class="visually-hidden" type="radio" name="sort" value="wait"><span>Wait time</span></label>
+    </fieldset>
+
+    <ol id="list" class="list"></ol>
+  </main>
+
+  <footer class="footer">
+    <p>Your location stays on your device and is never sent anywhere. Wait times are estimates. In an emergency, call 911.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
