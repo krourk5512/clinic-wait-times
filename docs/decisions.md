@@ -78,4 +78,4 @@ yours to approve or change.
 - **Not built, by your decision:** the 25%-above-others rule (it conflicts with always showing the
   3 closest), alerts, reports, manual entry, notifications, accounts.
 - **Placeholder geography.** `clinics.json` coordinates are approximate town centres. `zips.json` is
-  about 26 approximate zip centroids. Neither is authoritative.
+  about 186 approximate zip-area centres for Eastern MA and Southern NH. Neither is authoritative.
