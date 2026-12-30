@@ -94,6 +94,7 @@ function render() {
   $('unavailable').hidden = !unavailable;
   $('status').hidden = unavailable;
   $('zip-form').hidden = unavailable || !state.needZip;
+  $('use-zip').hidden = unavailable || state.needZip;
   $('sort').hidden = unavailable || !state.origin;
   $('status').classList.toggle('status--prompt', state.needZip && !state.origin);
   if (unavailable || !state.origin) {
@@ -188,6 +189,7 @@ async function init() {
   const notice = $('notice');
   if (config.demoNotice) { notice.textContent = config.demoNotice; notice.hidden = false; }
   $('zip-form').addEventListener('submit', onZipSubmit);
+  $('use-zip').addEventListener('click', () => { showZipForm(); $('zip').focus(); });
   for (const b of document.querySelectorAll('#sort button')) b.addEventListener('click', () => setSort(b.dataset.sort));
   try {
     state.clinics = await getJson('data/clinics.json');

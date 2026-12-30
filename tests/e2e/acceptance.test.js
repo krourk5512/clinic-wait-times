@@ -66,6 +66,20 @@ test('AT2: exactly the 3 closest, each with name, distance, wait and updated-ago
   });
 });
 
+test('AT1c: "Use a zip code instead" switches a located patient to zip entry', async () => {
+  const waits = produceWaits();
+  await withPage(granted(waits), async ({ page }) => {
+    await card(page, 'CLINIC_01').waitFor();
+    await page.getByRole('button', { name: 'Use a zip code instead' }).click();
+    await page.locator('#zip-form').waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'zip');
+    assert.equal(await page.locator('#use-zip').isVisible(), false);
+    await page.locator('#zip').fill('03101');
+    await page.getByRole('button', { name: 'Show clinics' }).click();
+    await page.getByText('Showing the 3 clinics closest to zip 03101.').waitFor();
+  });
+});
+
 test('AT3: a valid zip shows the 3 closest; an unknown zip shows the message and no list', async () => {
   const waits = produceWaits();
   await withPage(denied(waits), async ({ page }) => {

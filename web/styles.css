@@ -63,3 +63,16 @@ h2 { font-family: var(--font-body); font-weight: 600; font-size: 1.125rem; line-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.link-button {
+  align-self: flex-start;
+  min-height: 3rem;
+  padding: 0 var(--space-2);
+  margin-left: calc(var(--space-2) * -1);
+  background: none;
+  border: 0;
+  color: var(--color-primary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
