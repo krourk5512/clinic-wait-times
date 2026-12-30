@@ -50,7 +50,7 @@ yours to approve or change.
     times." Because v1 publishes fabricated waits on a public URL, I judged this safer. Remove it by
     setting `demoNotice` to `''`. **NEEDS YOUR CALL** if you want it gone.
 15. **Location.** Requested automatically on load (the browser shows its own permission prompt). The page
-    never sends it anywhere. The old "Use a zip code instead" link was removed in the redesign; the zip form shows when location is unavailable and stays open so another zip can be tried.
+    never sends it anywhere. The "Use a zip code instead" link is kept (restored after the redesign dropped it): it shows whenever the zip form is closed and opens the form with focus in the field.
     The zip table is fetched only when a zip is submitted. ZIP+4 is accepted; only the first five digits are used.
 16. **Distances** are straight-line, in miles, to one decimal.
 
