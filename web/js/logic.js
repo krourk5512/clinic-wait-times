@@ -1,6 +1,7 @@
 // Pure page logic. No DOM, no network: the same file is unit-tested in Node and used by the page.
 const EARTH_RADIUS_MILES = 3958.8;
 const NO_REACH = "We can't reach this clinic's system right now";
+const CALL = 'Please call the clinic:';
 const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 const DAY_LABELS = { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' };
 
@@ -24,18 +25,20 @@ export function nearestClinics(origin, clinics, count = 3) {
 
 export const formatDistance = (miles) => `${miles.toFixed(1)} mi`;
 
-/** 0 -> "No wait"; 1-7 -> "Under 10 min"; otherwise nearest 5 minutes, plus or minus 5. */
+/** Under 3 minutes -> "No wait"; otherwise the median rounded to the nearest 5, shown as minus 5 to plus 5 (never below 0). */
 export function formatWaitRange(minutes) {
-  if (minutes <= 0) return 'No wait';
-  if (minutes < 8) return 'Under 10 min';
+  if (minutes < 3) return 'No wait';
   const mid = Math.round(minutes / 5) * 5;
-  return `${mid - 5}–${mid + 5} min`;
+  return `${Math.max(0, mid - 5)}–${mid + 5} min`;
 }
 
-export function formatAgo(updatedAt, now) {
+export function formatAgo(updatedAt, now, label = 'Updated') {
   const mins = Math.floor((now.getTime() - Date.parse(updatedAt)) / 60_000);
-  return mins < 1 ? 'Updated just now' : `Updated ${mins} min ago`;
+  return mins < 1 ? `${label} just now` : `${label} ${mins} min ago`;
 }
+
+/** Google Maps directions to the clinic. No starting point: Maps asks the patient for it, so nothing about the patient leaves the page. */
+export const directionsUrl = (clinic) => `https://www.google.com/maps/dir/?api=1&destination=${clinic.lat},${clinic.lon}`;
 
 function clock12(hhmm) {
   const [h, m] = hhmm.split(':').map(Number);
@@ -79,39 +82,36 @@ export function buildCard({ clinic, distanceMiles }, wait, now, cfg) {
     name: clinic.name,
     distanceMiles,
     distanceText: formatDistance(distanceMiles),
+    directionsUrl: directionsUrl(clinic),
     kind: 'error',
     headline: NO_REACH,
-    detail: 'Please call the clinic.',
+    detail: CALL,
     phone: clinic.phone,
     updatedText: wait ? formatAgo(wait.updatedAt, now) : '',
-    longWait: false,
-    diagnostic: null,
+    waitingText: null,
     sortRank: Number.POSITIVE_INFINITY,
   };
   if (!wait) return card;
 
   const ageMinutes = (now.getTime() - Date.parse(wait.updatedAt)) / 60_000;
   if (!Number.isFinite(ageMinutes) || ageMinutes > cfg.staleMinutes) {
-    return { ...card, kind: 'stale', detail: 'The wait time we have is out of date. Please call the clinic.' };
+    return { ...card, kind: 'stale', headline: 'Wait time unavailable', updatedText: formatAgo(wait.updatedAt, now, 'Last updated') };
   }
-  const waiting = () =>
-    cfg.showPatientsWaiting && Number.isFinite(wait.patientsWaiting) ? `${wait.patientsWaiting} waiting` : null;
-
   if (wait.status === 'closed') {
-    return { ...card, kind: 'closed', headline: 'Closed', detail: formatHours(clinic.hours), phone: null };
+    return { ...card, kind: 'closed', headline: 'Closed', detail: formatHours(clinic.hours), phone: null, updatedText: '' };
   }
   if (wait.status === 'no_data') {
-    return { ...card, kind: 'noData', headline: 'No recent data, call the clinic', detail: '', diagnostic: waiting() };
+    return { ...card, kind: 'noData', headline: 'No recent data', updatedText: '' };
   }
   if (wait.status === 'open' && Number.isFinite(wait.waitMinutes)) {
+    const headline = formatWaitRange(wait.waitMinutes);
     return {
       ...card,
-      kind: wait.waitMinutes === 0 ? 'noWait' : 'wait',
-      headline: formatWaitRange(wait.waitMinutes),
+      kind: headline === 'No wait' ? 'noWait' : 'wait',
+      headline,
       detail: '',
       phone: null,
-      longWait: wait.waitMinutes >= cfg.longWaitMinutes,
-      diagnostic: waiting(),
+      waitingText: cfg.showPatientsWaiting && Number.isFinite(wait.patientsWaiting) ? `${wait.patientsWaiting} waiting` : null,
       sortRank: wait.waitMinutes,
     };
   }

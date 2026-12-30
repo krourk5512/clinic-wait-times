@@ -74,6 +74,7 @@ export async function withPage(opts, fn) {
     if (opts.noGeolocationApi) await page.addInitScript(() => { delete Navigator.prototype.geolocation; });
     if (opts.installClockAt) await page.clock.install({ time: opts.installClockAt });
     else if (opts.pageNow) await page.clock.setFixedTime(opts.pageNow);
+    if (opts.setup) await opts.setup(page); // e.g. page.route(...) to delay or fail a request
     await page.goto(site.url);
     return await fn({ page, ctx, requests, responses, site });
   } finally {

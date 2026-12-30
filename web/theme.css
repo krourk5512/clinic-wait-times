@@ -1,22 +1,30 @@
-/* THEME: every colour and font for the page lives here. Swap these values to match the clinic website.
-   Keep text/background pairs at WCAG AA (4.5:1 for normal text). The tests check this. */
+/* THEME: every colour and font for the page lives here. Values follow the Salesforce Corporate design tokens.
+   Keep text/background pairs at WCAG AA (4.5:1 for normal text, 3:1 for controls). The tests check this. */
 :root {
   /* Colours */
-  --color-bg: #ffffff;
-  --color-surface: #f2f6fa;
-  --color-text: #17232e;
-  --color-text-muted: #44535f;
-  --color-primary: #0b5cab;
+  --color-bg: #ffffff;             /* surface */
+  --color-text: #001e5b;           /* ink */
+  --color-text-muted: #05628a;     /* cloud-blue-40 */
+  --color-surface: #eaf5fe;        /* surface-tint: cards and the unselected sort option */
+  --color-border: #cfe9fe;         /* cloud-blue-90 */
+  --color-primary: #022ac0;        /* electric-blue-30: selected sort, buttons, links */
   --color-on-primary: #ffffff;
-  --color-border: #b9c6d2;
-  --color-focus: #8a3b00;
-  --color-notice-bg: #fff4d6;
-  --color-notice-text: #5c3a00;
-  --color-flag-bg: #ffe3e0;
-  --color-flag-text: #7a1a12;
+  --color-field-border: #066afe;   /* electric-blue-50: zip field outline */
+  --color-focus: #066afe;          /* focus ring */
   --color-error: #a11a0f;
 
-  /* Fonts: system fonts only (no downloads, so the page stays small and nothing third-party loads) */
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Fonts: names only. No font files are bundled or downloaded, so the page stays small and the
+     proprietary Salesforce fonts are used only where already installed; otherwise system fonts apply. */
+  --font-body: "Salesforce Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-heading: "Avant Garde for Salesforce", "ITC Avant Garde Gothic", "Century Gothic", system-ui, sans-serif;
+
+  /* Spacing and shape (design tokens) */
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-card: 12px;    /* the design asks for 10% of the shortest side; a card is about 120 px tall */
+  --radius-control: 5px;
+  --radius-notice: 6px;
+  --focus-ring-width: 3px;
 }

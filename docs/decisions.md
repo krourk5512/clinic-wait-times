@@ -41,22 +41,34 @@ yours to approve or change.
    message serves both acceptance tests 5 and 9, because the file alone cannot say *why* data is old.
 10. **Sorting reorders only the 3 closest.** By wait: ascending, with closed, no_data, error and stale
     clinics last (by distance).
-11. **Wait range.** 0 shows "No wait". 1 to 7 shows "Under 10 min". Otherwise round to the nearest 5
-    and show plus or minus 5 (25 shows "20–30 min"; 62 shows "55–65 min"). My earlier example of
-    "60–70" for 62 was wrong; the rule you approved gives 55–65.
-12. **Long wait:** 60 minutes or more (the median, before rounding) adds a "Longer than usual" label.
-    Config: `longWaitMinutes`.
-13. **Patients waiting** is shown as small muted text ("3 waiting") as a diagnostic. Hide it with
+11. **Wait range (redesign).** Under 3 minutes shows "No wait". Otherwise round the median to the nearest 5
+    and show minus 5 to plus 5, never below 0 (3 to 7 shows "0–10 min"; 8 shows "5–15 min"; 62 shows "55–65 min").
+12. **Long-wait flag removed** (your decision with the design spec). `longWaitMinutes` is gone.
+13. **Patients waiting** is shown as ordinary small text ("3 waiting"). Hide it with
     `showPatientsWaiting: false` in `web/js/config.js`.
 14. **Demo notice (added, not in the brief).** A banner reads "Demo data: these are not real wait
     times." Because v1 publishes fabricated waits on a public URL, I judged this safer. Remove it by
     setting `demoNotice` to `''`. **NEEDS YOUR CALL** if you want it gone.
 15. **Location.** Requested automatically on load (the browser shows its own permission prompt). The page
-    never sends it anywhere. A "Use a zip code instead" link is visible while waiting for the prompt.
+    never sends it anywhere. The old "Use a zip code instead" link was removed in the redesign; the zip form shows when location is unavailable and stays open so another zip can be tried.
     The zip table is fetched only when a zip is submitted. ZIP+4 is accepted; only the first five digits are used.
 16. **Distances** are straight-line, in miles, to one decimal.
 
-## Wording **PROPOSED WORDING**
+## Redesign (Design Spec) decisions
+
+- **Fonts:** a CSS font stack only (Avant Garde for Salesforce and Salesforce Sans first, then system fonts).
+  No font files are bundled, for licensing reasons in a public repo. The brand fonts show only if installed.
+- **Distance:** straight-line miles, no routing service. The spec's "driving distance" wording is not met.
+- **Directions:** a plain link to Google Maps with the clinic as destination and no starting point. The page
+  makes no request to Google; the footer says Google Maps may use the patient's location if they open it.
+- **Sort control:** wait time (default, left) and distance (right), shown with a check mark and bold text, not colour alone.
+- **Stale data** (older than 15 min) has its own copy: "Wait time unavailable", call the clinic, "Last updated N min ago".
+- **Refresh:** cards update in place every 5 minutes, keeping scroll position and sort. A polite live region announces changes.
+- **Approximations to confirm:** card radius is 12px (spec says 10% of the shortest side); card gap is 32px per the
+  spec text (the mock looks closer to 12px); the "Show clinics" button uses spec blue #022ac0 (the mock is brighter
+  #066afe) for AA contrast.
+
+## Wording (superseded in part by the redesign; see the app copy in `web/js/logic.js`)
 
 - Stale/error: "We can't reach this clinic's system right now" + "Please call the clinic." (stale adds
   "The wait time we have is out of date.")

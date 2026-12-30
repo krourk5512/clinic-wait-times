@@ -15,31 +15,31 @@
     <p id="notice" class="notice" hidden></p>
   </header>
 
-  <main>
-    <p id="status" class="status" role="status" aria-live="polite">Finding clinics near you…</p>
-    <button type="button" id="use-zip" class="link-button" hidden>Use a zip code instead</button>
+  <main class="main">
+    <p id="status" class="status" role="status">Finding clinics near you</p>
+    <p id="unavailable" class="unavailable" hidden>Wait times are unavailable right now. Please call your clinic. In an emergency, call 911.</p>
 
     <form id="zip-form" class="zip-form" hidden novalidate>
       <label for="zip">Zip code</label>
-      <div class="zip-form__row">
-        <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" aria-describedby="zip-error">
-        <button type="submit" class="button">Show clinics</button>
-      </div>
+      <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="For example, 01844" aria-describedby="zip-help zip-error">
+      <p id="zip-help" class="help">We use your zip code only to sort the list. It stays on your device.</p>
       <p id="zip-error" class="error" role="alert"></p>
+      <button type="submit" class="button">Show clinics</button>
     </form>
 
-    <fieldset id="sort" class="sort" hidden>
-      <legend class="visually-hidden">Sort clinics by</legend>
-      <label class="segment"><input class="visually-hidden" type="radio" name="sort" value="distance" checked><span>Distance</span></label>
-      <label class="segment"><input class="visually-hidden" type="radio" name="sort" value="wait"><span>Wait time</span></label>
-    </fieldset>
+    <div id="sort" class="sort" role="group" aria-label="Sort clinics by" hidden>
+      <button type="button" class="sort__btn" data-sort="wait" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Wait time</button>
+      <button type="button" class="sort__btn" data-sort="distance" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Distance</button>
+    </div>
 
     <ol id="list" class="list"></ol>
   </main>
 
   <footer class="footer">
-    <p>Your location stays on your device and is never sent anywhere. Wait times are estimates. In an emergency, call 911.</p>
+    <p>Your location stays on your device. If you open directions, Google Maps may use it. Wait times are estimates. In an emergency, call 911.</p>
   </footer>
+
+  <p id="live" class="visually-hidden" aria-live="polite"></p>
 
   <script type="module" src="js/app.js"></script>
 </body>

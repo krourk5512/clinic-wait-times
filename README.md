@@ -35,7 +35,7 @@ Try scenarios, for example one clinic closed and one with no data:
 MOCK_SCENARIO_OVERRIDES="CLINIC_01=closed,CLINIC_02=no_data" npm run job
 ```
 
-Scenarios: `normal closed no_data zero_wait long_wait stale source_failure`
+Scenarios: `normal closed no_data zero_wait long_wait stale source_failure` (`long_wait` just produces a large wait)
 (`MOCK_SCENARIO` for all clinics, `MOCK_SCENARIO_OVERRIDES` per clinic).
 
 ## Tests
@@ -46,14 +46,14 @@ npm run test:unit   # no browser needed
 npm run test:e2e    # Playwright acceptance tests
 ```
 
-Acceptance tests are in `tests/e2e/acceptance.test.js` (AT1 to AT11) and `tests/unit/schema.test.js`.
+Acceptance tests are in `tests/e2e/acceptance.test.js` (AT1 to AT17) and `tests/unit/schema.test.js`.
 The browser tests run the real job CLI and the real page. Only time is controlled.
 
 ## Configuration
 
 Job (environment variables): `ADAPTER` (default `mock`), `WAIT_WINDOW_MINUTES` (30), `MIN_PATIENTS` (3),
 `OUTPUT_PATH`, `CLINICS_PATH`. Test only: `JOB_NOW`, `MOCK_SEED`.
-Page: `web/js/config.js` (stale minutes, long-wait minutes, refresh, patients-waiting diagnostic, demo notice).
+Page: `web/js/config.js` (stale minutes, refresh, patients-waiting diagnostic, demo notice).
 Branding: edit only `web/theme.css`.
 
 ## Swap in real data
